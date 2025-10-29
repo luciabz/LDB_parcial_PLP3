@@ -103,12 +103,4 @@ function cambiarCancion(dir) {
   renderReproductor();
 }
 
-// Favoritos (solo UI, persistencia vía AJAX a futuro)
-function inicializarFavoritos() {
-  document.querySelectorAll('.ms-favorito').forEach(btn => {
-    btn.onclick = function() {
-      this.classList.toggle('fav');
-      // Aquí se puede hacer un fetch/AJAX a ldb_favoritos.php
-    };
-  });
-}
+

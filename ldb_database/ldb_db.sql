@@ -1,3 +1,10 @@
+-- Tabla de usuarios
+CREATE TABLE IF NOT EXISTS ldb_usuarios (
+  ldb_id INT AUTO_INCREMENT PRIMARY KEY,
+  ldb_nombre VARCHAR(100) NOT NULL,
+  ldb_email VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
@@ -58,7 +65,9 @@ CREATE TABLE `ldb_canciones` (
 CREATE TABLE `ldb_favoritos` (
   `ldb_id` int(11) NOT NULL,
   `ldb_cancion_id` int(11) NOT NULL,
-  `ldb_usuario` varchar(50) NOT NULL
+  `ldb_usuario_id` int(11) NOT NULL,
+  FOREIGN KEY (`ldb_usuario_id`) REFERENCES ldb_usuarios(ldb_id),
+  FOREIGN KEY (`ldb_cancion_id`) REFERENCES ldb_canciones(ldb_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

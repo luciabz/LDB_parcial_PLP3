@@ -14,16 +14,35 @@
 			<div class="ms-logo">
 				<img src="https://png.pngtree.com/png-clipart/20220823/original/pngtree-music-logo-png-image_8470640.png" alt="Logo MusicStream" height="48">
 				<span>MusicStream</span>
+                <?php
+	session_start();
+	$nombre = null;
+	if (isset($_SESSION['usuario_id'])) {
+		require_once 'ldb_includes/ldb_conexion.php';
+		$stmt = $conn->prepare('SELECT ldb_nombre FROM ldb_usuarios WHERE ldb_id=?');
+		$stmt->bind_param('i', $_SESSION['usuario_id']);
+		$stmt->execute();
+		$stmt->bind_result($nombre);
+		$stmt->fetch();
+		$stmt->close();
+	}
+	if ($nombre) {
+		echo '<div class="ms-bienvenida-navbar">¡Bienvenido/a, ' . htmlspecialchars($nombre) . '!</div>';
+	}
+	?>
 			</div>
 			<ul class="ms-menu">
 				<li><a href="#galeria">Catálogo</a></li>
 				<li><a href="#formulario">Suscripción</a></li>
-				<li><a href="#crud">Panel Admin</a></li>
+                <li><a href="#crud">Panel de Control</a></li>
 			</ul>
 		</nav>
 	</header>
 
+
 	<main>
+	
+
 		<!-- Sección de busqueda y galeria de canciones/albumes -->
 		<section id="galeria" class="ms-galeria-section">
 			<h1>Canciones de Babasónicos</h1>
@@ -42,25 +61,16 @@
 				   <!-- El reproductor se renderiza dinámicamente con JS -->
 			</div>
 		</section>
-
-		<!-- Formulario de suscripcion -->
+		
+		<!-- Botón para ir a la página de suscripción -->
 		<section id="formulario" class="ms-form-section">
-			<h2>Suscríbete a MusicStream</h2>
-			<form id="suscripcion-form" class="ms-form" method="POST" action="">
-				   <label for="nombre">Nombre:</label>
-				   <input type="text" id="nombre" name="nombre" required>
-
-				   <label for="email">Email:</label>
-				   <input type="email" id="email" name="email" required>
-
-				   <button type="submit">Suscribirse</button>
-				   <?php include 'ldb_includes/ldb_formulario.php'; ?>
-			</form>
+			<h2>¿Aún no tienes perfil?</h2>
+			<a href="suscribirse.php" class="ms-form-btn">Ir a Suscribirse</a>
 		</section>
 
-		<!-- Panel CRUD (solo visible para admin) -->
+		<!-- Panel CRUD -->
 		<section id="crud" class="ms-crud-section">
-			<h2>Panel de Administración</h2>
+			<h2>Panel de Control</h2>
 			<div id="ms-crud-panel">
 				   <?php include 'ldb_includes/ldb_crud.php'; ?>
 			</div>

@@ -1,3 +1,4 @@
+
 /*
 	MusicStream - Estilos principales
 	Paleta: Azules, blanco y acentos suaves
@@ -291,10 +292,62 @@ body {
 	color: var(--azul-oscuro);
 	padding: 2rem 0;
 	min-height: 20vh;
+	box-shadow: 0 2px 12px var(--sombra);
+	border-radius: 16px;
+	max-width: 900px;
+	margin: 2rem auto;
 }
 .ms-crud-section h2 {
 	text-align: center;
 	color: var(--azul-medio);
+	margin-bottom: 2rem;
+	letter-spacing: 1px;
+}
+
+/* Tabla CRUD */
+.ms-crud-section table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--azul-claro);
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 2px 8px var(--sombra);
+	margin: 0 auto 1.5rem auto;
+	font-size: 1rem;
+}
+.ms-crud-section th, .ms-crud-section td {
+	padding: 0.8rem 1rem;
+	text-align: left;
+}
+.ms-crud-section th {
+	background: var(--azul-medio);
+	color: var(--blanco);
+	font-weight: bold;
+	border-bottom: 2px solid var(--azul-acento);
+}
+.ms-crud-section tr:nth-child(even) {
+	background: #eaf4fb;
+}
+.ms-crud-section tr:hover {
+	background: var(--azul-acento);
+	color: var(--azul-oscuro);
+	transition: background 0.2s;
+}
+.ms-crud-section button {
+	background: var(--azul-medio);
+	color: var(--blanco);
+	border: none;
+	border-radius: 4px;
+	padding: 0.4rem 1rem;
+	margin: 0 0.2rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.2s, color 0.2s;
+	box-shadow: 0 1px 4px var(--sombra);
+}
+.ms-crud-section button:hover {
+	background: var(--azul-acento);
+	color: var(--azul-oscuro);
 }
 
 /* Footer */
@@ -306,7 +359,80 @@ body {
 	margin-top: auto;
 	font-size: 0.95rem;
 }
+.ms-bienvenida-navbar {
+  margin-left: 2rem;
 
+  color: var(--azul-claro);
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 8px var(--sombra);
+  display: flex;
+  align-items: center;
+}
+/* Modal CRUD */
+.ms-modal {
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	left: 0;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: auto;
+	background: rgba(10,35,66,0.25);
+}
+.ms-modal-content {
+	background: var(--blanco);
+	margin: 5% auto;
+	padding: 2rem 2.5rem 1.5rem 2.5rem;
+	border-radius: 16px;
+	max-width: 400px;
+	box-shadow: 0 4px 24px var(--sombra);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+.ms-modal-close {
+	position: absolute;
+	top: 1rem;
+	right: 1.5rem;
+	font-size: 2rem;
+	color: var(--azul-medio);
+	cursor: pointer;
+	font-weight: bold;
+	transition: color 0.2s;
+}
+.ms-modal-close:hover {
+	color: var(--azul-acento);
+}
+.ms-modal label {
+	display: flex;
+	flex-direction: column;
+	font-weight: 500;
+	margin-bottom: 0.5rem;
+}
+.ms-crud-agregar {
+	background: var(--azul-acento);
+	color: var(--azul-oscuro);
+	border: none;
+	border-radius: 20px;
+	padding: 0.6rem 1.6rem;
+	font-size: 1.1rem;
+	font-weight: bold;
+	margin-bottom: 1rem;
+	margin-right: 0.5rem;
+	cursor: pointer;
+	box-shadow: 0 2px 8px var(--sombra);
+	transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.ms-crud-agregar:hover {
+	background: var(--azul-medio);
+	color: var(--blanco);
+	transform: scale(1.05);
+}
 /* Responsive Design */
 @media (max-width: 900px) {
 	.ms-nav {
