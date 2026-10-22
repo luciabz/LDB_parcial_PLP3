@@ -1,15 +1,34 @@
-# MusicStream - Plataforma de Música Online (Babasónicos)
+# MusicStream — Plataforma de música (PHP + MySQL)
 
-Proyecto web desarrollado en PHP, MySQL, JavaScript y CSS, especializado en canciones de Babasónicos. Incluye gestión de usuarios, CRUD de canciones, suscripción, galería, reproductor y diseño responsive con paleta azul.
+Plataforma web de música con el catálogo de Babasónicos: búsqueda, reproductor y registro de usuarios.
+Proyecto académico (parcial) — Ingeniería en Sistemas de Información, UCP.
 
-## Características principales
-- Catálogo de canciones y álbumes de Babasónicos
-- Búsqueda dinámica de canciones
-- Registro y login de usuarios (con perfil y suscripción)
-- Panel de administración (CRUD) para canciones
-- Modal para agregar canciones (sin recargar la página, usando AJAX)
-- Reproductor de música integrado
-- Diseño responsive y moderno (paleta azul)
+## Funcionalidades
+
+- **Catálogo** de canciones y álbumes, cargado de forma asíncrona con `fetch`.
+- **Búsqueda** del lado del servidor por título, álbum, artista o género (JOIN entre canciones y álbumes).
+- **Reproductor** en JavaScript: playlist, play/pausa, anterior/siguiente, barra de progreso y recuerda la última canción escuchada (`localStorage`).
+- **Registro de usuarios** con nombre y email: valida el email, reconoce usuarios existentes y mantiene la sesión para mostrar un saludo personalizado.
+- **Panel de control** para dar de alta canciones.
+- Diseño responsive.
+
+## Tecnologías
+
+- **Backend:** PHP 7.4+ con mysqli y sesiones
+- **Base de datos:** MySQL / MariaDB
+- **Frontend:** HTML5, CSS3, JavaScript (Fetch API)
+
+## Seguridad aplicada
+
+- Consultas preparadas (`prepare` + `bind_param`) en el registro de usuarios y el alta de canciones, para prevenir inyección SQL.
+- Validación de email del lado del servidor con `filter_var`.
+- Escape de la salida con `htmlspecialchars()`, para prevenir XSS.
+
+## Base de datos
+
+- `ldb_albumes`: álbumes (nombre, artista, género, portada)
+- `ldb_canciones`: canciones, relacionadas con su álbum por clave foránea
+- `ldb_usuarios`: usuarios registrados (nombre, email)
 
 ## Estructura del proyecto
 ```
@@ -33,35 +52,20 @@ LDB_parcial_PLP3/
     └── ldb_script.js
 ```
 
-## Instalación y uso
-1. Clona o descarga el repositorio.
-2. Importa la base de datos desde `ldb_database/ldb_estructura.sql` y `ldb_database/ldb_datos.sql` en tu gestor MySQL/MariaDB.
-3. Configura la conexión en `ldb_includes/ldb_conexion.php` (usuario, contraseña, base de datos).
-4. Ejecuta el proyecto en un servidor local (XAMPP/LAMPP/WAMP) y accede a `index.php` desde el navegador.
 
-## Requisitos
-- PHP 7.4+
-- MySQL/MariaDB
-- Servidor web local (XAMPP, LAMPP, WAMP, etc.)
+## Cómo ejecutarlo
 
+1. Importar `ldb_database/ldb_estructura.sql` y luego `ldb_datos.sql` en MySQL o MariaDB.
+2. Configurar los datos de conexión en `ldb_includes/ldb_conexion.php`.
+3. Copiar el proyecto en un servidor local (XAMPP, LAMPP o WAMP) y abrir `index.php`.
 
-## Tecnologías utilizadas y justificación
+## Próximas mejoras
 
-- **PHP**: Permite crear páginas web dinámicas y manejar la lógica del servidor, como la gestión de usuarios, sesiones y operaciones CRUD. Es ideal para proyectos educativos y de prototipado rápido.
-- **MySQL/MariaDB**: Sistema de gestión de bases de datos relacional, ampliamente usado y compatible con PHP. Permite almacenar usuarios, canciones, álbumes y toda la información de la plataforma de forma estructurada y eficiente.
-- **HTML5**: Estructura semántica y moderna para la web, asegurando accesibilidad y compatibilidad.
-- **CSS3**: Personalización visual avanzada, responsive design y uso de variables para mantener una paleta azul coherente y profesional.
-- **JavaScript (vanilla)**: Añade interactividad en el frontend, como el reproductor, la actualización dinámica de la galería y el uso de AJAX para operaciones CRUD sin recargar la página.
-- **AJAX (fetch API)**: Permite enviar y recibir datos entre el cliente y el servidor de forma asíncrona, mejorando la experiencia de usuario al evitar recargas completas.
-- **XAMPP/LAMPP/WAMP**: Entornos de desarrollo local que facilitan la ejecución y pruebas del proyecto en cualquier sistema operativo.
-
-### ¿Por qué estas tecnologías?
-- Son libres, ampliamente documentadas y fáciles de instalar en cualquier entorno.
-- Permiten un desarrollo modular y escalable.
-- Facilitan la integración entre frontend y backend.
-- Son ideales para proyectos académicos y prototipos funcionales.
-
-
+- Edición y borrado de canciones desde el panel.
+- Consultas preparadas también en la búsqueda.
+- Credenciales de la base en variables de entorno.
+- Favoritos por usuario.
 
 ---
-¡Disfruta de la música de Babasónicos en tu propia plataforma online!
+
+Desarrollado por **Lucía Benítez** · [LinkedIn](https://www.linkedin.com/in/lucia-b-324a4927a) · [Portfolio](https://portafolio-luciadev.vercel.app/)
